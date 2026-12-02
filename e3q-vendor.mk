@@ -194,3 +194,16 @@ PRODUCT_COPY_FILES += \
     vendor/samsung/e3q/proprietary/vendor/lib64/bm4a73v08s12n60.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/bm4a73v08s12n60.bin \
     vendor/samsung/e3q/proprietary/vendor/lib64/bm4a73v08s12n61.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/bm4a73v08s12n61.bin \
     vendor/samsung/e3q/proprietary/vendor/lib64/bm4a73v08s12n62.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/bm4a73v08s12n62.bin
+
+# The widevine keyprov prebuilts (shared sm8650-common proprietary tree) -
+# installed after the soong install (cp -f) so they take precedence over any
+# module at the same path. Copied here (not via PRODUCT_COPY_FILES) because
+# soong rejects ELF prebuilts in PRODUCT_COPY_FILES.
+out/target/product/e3q/vendor.img: out/target/product/e3q/vendor/.samsung_prebuilt_done
+out/target/product/e3q/vendor/.samsung_prebuilt_done: out/target/product/e3q/installed-files-vendor.txt
+	@vd="$(OUT_DIR)/target/product/e3q/vendor"; \
+	mkdir -p "$$vd/bin/hw" "$$vd/lib64" "$$vd/etc/init"; \
+	cp -f vendor/samsung/sm8650-common/proprietary/vendor/bin/hw/vendor.samsung.hardware.security.widevine.keyprov-service $$vd/bin/hw/; \
+	cp -f vendor/samsung/sm8650-common/proprietary/vendor/lib64/vendor.samsung.hardware.security.widevine.keyprov-V1-ndk.so $$vd/lib64/; \
+	cp -f vendor/samsung/sm8650-common/proprietary/vendor/etc/init/vendor.samsung.hardware.security.widevine.keyprov-service.rc $$vd/etc/init/; \
+	touch $@
