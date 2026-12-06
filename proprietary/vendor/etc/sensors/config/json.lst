@@ -1,14 +1,9 @@
-lanai_ak991x_0.json
-lanai_ak991x_4.json
 lanai_ak991x_5.json
 akmlib.json
 lanai_lps22df_0.json
-lanai_lps22hh_0.json
-lanai_lsm6dso_0_0.json
 lanai_lsm6dsv_0_2.json
 lanai_stk3afx_0.json
 lanai_stk3af00_0.json
-lsm6dso_0.json
 lsm6dsv_2.json
 lanai_default_sensors.json
 lanai_dynamic_sensors.json
@@ -24,7 +19,6 @@ sns_dae.json
 sns_diag_filter.json
 sns_fmv.json
 sns_fmv_legacy.json
-sns_gyro_cal.json
 sns_mag_cal.json
 sns_mag_cal_legacy.json
 sns_rotv.json
